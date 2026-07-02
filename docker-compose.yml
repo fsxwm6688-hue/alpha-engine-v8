@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  alpha-engine:
+    build: .
+    container_name: alpha-engine-v8
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./results:/app/results
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DEVICE=cpu
+    restart: no
+    command: python main.py
